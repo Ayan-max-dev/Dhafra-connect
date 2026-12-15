@@ -1,0 +1,26 @@
+{% set ep = request.endpoint or '' %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{% block title %}{{SITE}}{% endblock %}</title><meta name="description" content="{% block desc %}Find local businesses, seasonal products and experiences across Al Dhafra, and stay connected with the people behind them all year.{% endblock %}">
+<meta name="theme-color" content="#1f1710"><link rel="preload" href="{{ url_for('static', filename='fonts/fraunces-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">{% block head %}{% endblock %}</head>
+<body class="{% block bc %}{% endblock %}"><a class="skip" href="#main">Skip to content</a><div id="prog"></div>
+<nav id="nav" aria-label="Main"><a class="logo" href="/"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor" opacity=".18"/><path d="M2 24c6-9 10-9 14-3s10 3 14-4v13H2z" fill="currentColor"/><circle cx="22" cy="10" r="4" fill="currentColor"/></svg><span>{{SITE}}</span></a>
+<button id="mt" type="button" aria-expanded="false" aria-controls="links"><span class="bars" aria-hidden="true"></span><span class="sr">Menu</span></button>
+<div class="links" id="links">
+<a href="/discover" {% if ep in ('discover','dest','map_page','seasonal','trip') %}aria-current="page"{% endif %}>Discover</a><a href="/businesses" {% if ep in ('businesses','biz') %}aria-current="page"{% endif %}>Businesses</a>
+<a href="/products" {% if ep in ('products','product') %}aria-current="page"{% endif %}>Products</a><a href="/events" {% if ep in ('events','event') %}aria-current="page"{% endif %}>Events</a>
+<a href="/updates" {% if ep in ('updates','update_page','stories','story') %}aria-current="page"{% endif %}>Community</a>
+<span class="sp"></span>
+{% if user %}{% if user.role!='admin' %}<a class="bell" href="/me?tab=notifications" aria-label="Notifications{% if unread %}, {{unread}} unread{% endif %}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>{% if unread %}<b class="dot">{{unread}}</b>{% endif %}</a>{% endif %}
+<a class="navbtn" href="{{ {'admin':'/admin','owner':'/dash'}.get(user.role,'/me') }}">{{ 'My Al Dhafra' if user.role=='visitor' else 'Dashboard' }}{% if pending_count %}<b class="dot">{{pending_count}}</b>{% endif %}</a>
+<form method="post" action="/logout" class="inl">{{csrf()}}<button class="linkbtn" type="submit">Log out</button></form>
+{% else %}<a href="/login">Log in</a><a class="btn sm navcta" href="/register-business">List your business</a>{% endif %}
+</div></nav>
+<div class="toasts" aria-live="polite" role="region" aria-label="Notifications">{% for cat, m in get_flashed_messages(with_categories=true) %}<div class="toast {{cat}}" role="{{ 'alert' if cat=='error' else 'status' }}"><span>{{m}}</span><button type="button" class="x" aria-label="Dismiss">&times;</button></div>{% endfor %}</div>
+<main id="main">{% block c %}{% endblock %}</main>
+<footer><div class="fwrap"><div class="fbrand"><b>{{SITE}}</b><p>A year-round community platform for visitors, residents and local businesses across Al Dhafra.</p></div>
+<div><h4>Explore</h4><a href="/discover">Destinations</a><a href="/map">Interactive map</a><a href="/seasonal">Seasonal highlights</a><a href="/businesses">Businesses</a><a href="/events">Events</a><a href="/stories">Stories of Al Dhafra</a></div>
+<div><h4>For businesses</h4><a href="/register-business">Register your business</a><a href="/login">Log in</a></div>
+<div><h4>About</h4><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms of use</a><a href="/credits">Image credits</a></div></div>
+<p class="fine">Destination information is drawn from official Abu Dhabi tourism sources. Businesses, products, events, followers, enquiries and statistics marked as demonstration data are simulated for the Tatweer Hackathon and are not real. <a href="/about#data">What is real and what is simulated</a>.</p></footer>
+<script src="{{ url_for('static', filename='vendor/gsap.min.js') }}"></script><script src="{{ url_for('static', filename='vendor/ScrollTrigger.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/lenis.min.js') }}"></script>{% block scripts %}{% endblock %}<script src="{{ url_for('static', filename='js/main.js') }}"></script></body></html>

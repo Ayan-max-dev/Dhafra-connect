@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Report | {{SITE}}{% endblock %}{% block c %}<section class="wrap narrow page"><h1>Report content</h1><p class="lead">You are reporting <b>{{title}}</b>. An administrator will review it. Do not include personal information.</p>
+<form method="post" class="card formcard" data-loading>{{csrf()}}<input type="hidden" name="kind" value="{{kind}}"><input type="hidden" name="ref" value="{{ref}}">
+<label class="fld"><span>Reason</span><select name="reason" required>{% for r in REASONS %}<option>{{r}}</option>{% endfor %}</select></label>
+<label class="fld"><span>Details (optional)</span><textarea name="detail" maxlength="600"></textarea></label><p class="actions"><button class="btn" type="submit">Send report</button><a class="btn ghost" href="{{back}}">Cancel</a></p></form></section>{% endblock %}

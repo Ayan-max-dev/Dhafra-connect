@@ -1,0 +1,10 @@
+{% from "_m.html" import pic, avail, price %}
+<a class="pcard" href="/p/{{p.id}}">
+  <div class="frame r11">{{ pic(pphoto(p), p.name) }}</div>
+  <div class="pbody">
+    {{ avail(p.availability) }}
+    <h3>{{p.name}}</h3>
+    <p class="meta">{{p.bname}}{% if p.is_demo %} <span class="demo">Demo</span>{% endif %}</p>
+    <p class="pr">{{ price(p) }}</p>
+  </div>
+</a>

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "_m.html" import empty %}{% block title %}Products | {{SITE}}{% endblock %}{% block c %}
+<section class="wrap page"><header class="pagehead"><h1>Products</h1><p class="lead">Dates, crafts and traditional goods from local makers. Availability is kept up to date by each business.</p></header>
+<form class="filters" method="get" role="search"><label class="fld"><span>Search</span><input name="q" placeholder="Dates, baskets, syrup&hellip;" value="{{a.q or ''}}"></label>
+<label class="fld"><span>Category</span><select name="cat"><option value="">All categories</option>{% for c in CATS %}<option {{'selected' if a.cat==c}}>{{c}}</option>{% endfor %}</select></label>
+<label class="fld"><span>Availability</span><select name="avail"><option value="">Any</option>{% for v in AVAIL %}<option {{'selected' if a.avail==v}}>{{v}}</option>{% endfor %}</select></label>
+<label class="fld"><span>Sort</span><select name="sort"><option value="">A to Z</option><option value="recent" {{'selected' if a.sort=='recent'}}>Recently updated</option><option value="price" {{'selected' if a.sort=='price'}}>Price, low to high</option></select></label>
+<label class="switch"><input type="checkbox" name="season" value="1" {{'checked' if a.season}}><span>In season only</span></label>
+<div class="factions"><button class="btn" type="submit">Apply filters</button>{% if a.q or a.cat or a.avail or a.sort or a.season %}<a class="btn ghost" href="/products">Clear</a>{% endif %}</div></form>
+<p class="count" aria-live="polite">{{prods|length}} {{ 'product' if prods|length==1 else 'products' }}</p>
+<div class="grid pgrid">{% for p in prods %}{% include "pcard.html" %}{% endfor %}</div>
+{% if not prods %}{{ empty('No products match', 'Try removing a filter. New products are added by local businesses all the time.', '/products', 'Clear filters') }}{% endif %}</section>{% endblock %}

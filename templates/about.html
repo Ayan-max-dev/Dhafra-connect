@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}About | {{SITE}}{% endblock %}{% block c %}<section class="wrap narrow page prose"><h1>About {{SITE}}</h1>
+<p class="lead">{{SITE}} is a year-round community platform that connects visitors, residents and local businesses across the Al Dhafra region of the UAE.</p>
+<p>People can discover local businesses, explore destinations, browse products and seasonal availability, follow businesses and stay up to date with their announcements. Local businesses can create a profile, show their products, manage enquiries and keep in touch with customers long after a festival ends.</p>
+<h2>Why it exists</h2><p>Major festivals bring thousands of visitors to Al Dhafra for a few weeks. The farms, artisans and family businesses behind the region deserve a way to stay visible the rest of the year. This platform gives them one.</p>
+<h2 id="data">What is real and what is simulated</h2>
+<p>This project was built for the Tatweer Hackathon, which allows simulations based on real locations and public information when they are disclosed. Here is how we separate the two.</p>
+<ul><li><b>Real:</b> the four headline destinations (Liwa, Al Mirfa, Dalma Island and Sir Bani Yas Island), their approximate area-centre coordinates and public descriptions, and the Liwa International Festival listing with its sources.</li>
+<li><b>Simulated:</b> demonstration businesses, owners, products and availability, demonstration events, followers, enquiries, QR scans, analytics, stories and visitor activity. Each one is labelled as a demonstration on the page where it appears.</li>
+<li><b>Map pins</b> for businesses and events are placed within an area and are not exact addresses.</li><li>No partnership, endorsement or government affiliation is claimed.</li><li>An administrator can switch any record between demonstration and verified, and remove all demonstration data in one step.</li></ul>
+<h2>For businesses</h2><p>Register, get a personal QR code for your shop or stall, and list what you offer. Customers who scan it land on your page, can follow you, and see what is in season.</p>
+<p><a class="btn lg" href="/register-business">Register your business</a> <a class="btn lg alt" href="/contact">Get in touch</a></p></section>{% endblock %}

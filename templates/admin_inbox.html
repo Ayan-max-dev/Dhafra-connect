@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% from "_m.html" import empty %}{% block title %}Inbox | Admin | {{SITE}}{% endblock %}{% block c %}<section class="wrap page">{% include "_adminnav.html" %}
+{% for m in msgs %}<article class="card post row2"><div><p class="muted">{{m.created|nice}} &middot; <b>{{m.name}}</b> &middot; <a href="mailto:{{m.email}}">{{m.email}}</a></p><p>{{m.message}}</p></div>
+<form method="post" data-confirm="Delete this message?" data-loading>{{csrf()}}<input type="hidden" name="mid" value="{{m.id}}"><button class="btn danger sm" type="submit">Delete</button></form></article>
+{% else %}{{ empty('Inbox is empty', 'Messages from the contact form appear here.') }}{% endfor %}</section>{% endblock %}

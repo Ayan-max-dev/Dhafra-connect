@@ -1,0 +1,81 @@
+{% extends "base.html" %}{% from "_m.html" import pic, avail %}{% block bc %}home{% endblock %}{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet/leaflet.css') }}">{% endblock %}{% block c %}
+{% set lw = dests|selectattr('name','equalto','Liwa')|list %}{% set liwa = lw[0] if lw else None %}
+{% set rest = dests %}
+{# ---- The journey: one pinned stage. The hero is the first frame; each place opens over the last one as you scroll. ---- #}
+<section id="journey" class="jr" aria-label="Places in Al Dhafra">
+ <div class="jr-stage">
+  <article class="jr-item jr-hero photo-on" data-place="Liwa">
+   <div class="jr-bg"><div class="photo"></div><canvas id="liquid" class="liquid" data-src="{{ url_for('static', filename='img/hero.webp') }}" aria-hidden="true"></canvas><canvas id="dust" class="dust" aria-hidden="true"></canvas><div id="sky" class="sky" aria-hidden="true"></div></div>
+   <div class="shade"></div>
+   <div class="hero-copy">
+    <p class="skychip" id="skychip"><i aria-hidden="true"></i><span id="skytext">Al Dhafra, UAE</span></p>
+    <h1 data-split>Discover Al Dhafra. Stay Connected.</h1>
+    <p class="lede">Find local businesses, seasonal products and experiences across Al Dhafra, and stay connected with the people behind them all year.</p>
+    <div class="ctas"><a class="btn lg" href="/map">Explore the map</a><a class="btn lg alt" href="/businesses">Meet local businesses</a></div>
+   </div>
+   </article>
+  {% for d in rest %}{% set ph = dphoto(d) %}
+  <article class="jr-item" data-place="{{d.name}}" data-ox="{{ ['18%','82%','50%','30%'][loop.index0 % 4] }}" data-oy="{{ ['76%','28%','58%','24%'][loop.index0 % 4] }}">
+   <div class="jr-bg">{% if ph %}<img src="{{ph}}" alt="{{d.name}}, Al Dhafra" decoding="async">{% endif %}</div><div class="shade"></div>
+   <div class="jr-copy" data-place-copy><p class="tag fx">{{d.category}}</p><h2 data-split>{{d.name}}</h2><p class="fx">{{d.description}}</p><a class="btn alt fx" href="/discover/{{d.id}}">Explore {{d.name}}</a></div>
+  </article>{% endfor %}
+  <ol class="jr-rail" aria-label="Jump to a place"><li><button type="button" data-step="0" aria-label="Back to the start"><i></i><span>Start</span></button></li>
+   {% if liwa %}<li><button type="button" data-step="1" aria-label="{{liwa.name}}"><i></i><span>{{liwa.name}}</span></button></li>{% endif %}
+   {% for d in rest %}<li><button type="button" data-step="{{ loop.index + (1 if liwa else 0) }}" aria-label="{{d.name}}"><i></i><span>{{d.name}}</span></button></li>{% endfor %}</ol>
+  <a class="jr-cue" href="#intro" aria-label="Skip to content"><span></span>Scroll</a>
+ </div>
+</section>
+
+<section id="intro" class="wrap flow"><div class="flowhead"><h2 data-reveal>A year-round home for Al Dhafra.</h2><p class="lead" data-reveal>Al Dhafra Connect links visitors, residents and local businesses, from the first look at a destination to the next season's harvest.</p></div>
+ <ol class="steps"><li class="step"><span class="sn" aria-hidden="true"></span><h3>Discover</h3><p>Explore destinations and the map, then save the places you like.</p></li>
+ <li class="step"><span class="sn" aria-hidden="true"></span><h3>Experience</h3><p>Join events, find what is in season and visit local makers.</p></li>
+ <li class="step"><span class="sn" aria-hidden="true"></span><h3>Connect</h3><p>Scan a shop's QR code, follow the business and ask it questions.</p></li>
+ <li class="step"><span class="sn" aria-hidden="true"></span><h3>Stay connected</h3><p>Hear about new products, stories and events long after your visit.</p></li></ol></section>
+
+{% if atlas %}<section class="atlas" id="atlas" aria-labelledby="atlas-h"><div class="atlas-in">
+ <div class="atlas-copy"><h2 id="atlas-h">Four places, one region.</h2><p>From the dunes of Liwa to the islands off the coast, Al Dhafra covers a vast stretch of the UAE. Here is how the four headline destinations sit relative to each other, using their real coordinates.</p>
+  <ul class="atlas-list">{% for p in atlas.pins %}<li><a href="/discover/{{p.id}}"><b>{{p.name}}</b><span class="mono">{{p.coord}}</span></a></li>{% endfor %}</ul>
+  <p class="actions"><a class="btn lg" href="/map">Open the interactive map</a><a class="btn lg alt" href="{{ '/me?tab=trips' if user else '/signup' }}">Plan a trip</a></p></div>
+ <figure class="atlas-map" data-atlas-map data-pins='{{ atlas.pins|tojson }}' aria-label="Interactive map of Al Dhafra destinations">
+  <div id="atlas-leaflet" role="application" aria-label="Map showing Liwa, Al Mirfa, Dalma Island and Sir Bani Yas Island"></div>
+  <figcaption>Destination markers use approximate area-centre coordinates. Select a marker to explore the place.</figcaption>
+ </figure></div></section>{% endif %}
+
+<section class="wrap seasonsec"><div class="sechead"><div><h2>What is in season: {{season}}</h2><p class="muted small">Availability and seasons are reported by each business. Demonstration products are simulated.</p></div><a class="btn alt" href="/seasonal">Seasonal highlights</a></div>
+ <div class="rail" data-lenis-prevent-x>{% for p in seas %}<a class="pcard" href="/p/{{p.id}}"><div class="frame r11">{{ pic(pphoto(p), p.name) }}</div><div class="pbody">{{ avail(p.availability) }}<h3>{{p.name}}</h3><p class="meta">{{p.bname}}{% if p.is_demo %} <span class="demo">Demo</span>{% endif %}</p></div></a>
+ {% endfor %}</div>
+ {% if not seas %}
+  <div class="home-discovery-grid">
+    <a href="/seasonal" class="home-discovery-card"><img src="{{photo_assets['dates']}}" alt="Dates, illustrative seasonal product image" loading="lazy"><span><small>SEASONAL FINDS</small><b>Discover what's available</b><i>Explore products →</i></span></a>
+    <a href="/businesses" class="home-discovery-card"><img src="{{photo_assets['palm-basket']}}" alt="Traditional palm-leaf weaving, illustrative craft image" loading="lazy"><span><small>LOCAL MAKERS</small><b>Meet the people behind the work</b><i>Browse businesses →</i></span></a>
+    <a href="/stories" class="home-discovery-card"><img src="{{photo_assets['ceramics']}}" alt="Ceramic craft still life, illustrative image" loading="lazy"><span><small>LOCAL STORIES</small><b>Explore culture and craft</b><i>Read stories →</i></span></a>
+  </div>
+  <p class="home-empty-note">No products have been listed yet. These photographs are illustrative, not verified products from local sellers.</p>
+ {% endif %}</section>
+
+<section class="wrap" style="padding-top:0"><div class="sechead"><h2>Featured local businesses</h2><a class="btn alt" href="/businesses">See all businesses</a></div>
+ <div class="tiles">{% for b in biz %}<a class="tile rise" href="/b/{{b.id}}"><div class="frame">{{ pic(bphoto(b), b.name) }}</div>{% if b.is_demo %}<span class="demo">Demo business</span>{% endif %}<h3>{{b.name}}</h3><p class="muted">{{b.category}}, {{b.location}}</p></a>{% endfor %}</div>
+ {% if not biz %}<div class="home-business-empty"><img src="{{photo_assets['palm-basket']}}" alt="Palm-leaf weaving, illustrative image" loading="lazy"><div><p class="eyebrow">A PLACE FOR LOCAL MAKERS</p><h3>Help put Al Dhafra's businesses on the map.</h3><p>Local businesses can create a profile, showcase products, share seasonal updates and connect with visitors through their own QR code.</p><a class="btn" href="/register-business">List your business</a></div></div>{% endif %}</section>
+
+<section class="kin" aria-label="Themes of Al Dhafra"><div class="meshbg"><i></i><i></i><i></i><i></i></div>
+ <div class="kt" data-dir="-1" aria-hidden="true"><span>Dates</span><span>Crafts</span><span>Dunes</span><span>Harbours</span><span>Heritage</span><span>Oasis</span><span>Dates</span><span>Crafts</span><span>Dunes</span><span>Harbours</span><span>Heritage</span><span>Oasis</span></div>
+ <div class="kt" data-dir="1" aria-hidden="true"><span>Discover</span><span>Experience</span><span>Connect</span><span>Discover</span><span>Experience</span><span>Connect</span></div></section>
+
+{% if events %}<section class="wrap"><div class="sechead"><h2>Coming up</h2><a class="btn alt" href="/events">All events</a></div><div class="evgrid">
+ {% for e in events %}<a class="evcard rise" href="/events/{{e.id}}"><time class="evdate" datetime="{{e.start_date}}"><b>{{e.start_date|dday}}</b>{{e.start_date|dmon}}</time><div><p class="meta">{% if e.is_demo %}<span class="demo">Demo event</span>{% else %}<span class="tag">Verified listing</span>{% endif %}</p><h3>{{e.name}}</h3><p class="muted">{{e.location}}{% if e.start_time %} &middot; {{e.start_time}}{% endif %}</p></div></a>{% endfor %}</div></section>{% endif %}
+
+{% if stories %}<section class="wrap" style="padding-top:0"><div class="sechead"><h2>Stories of Al Dhafra</h2><a class="btn alt" href="/stories">Read the stories</a></div><div class="storygrid">
+ {% for s in stories %}<a class="storycard rise" href="/stories/{{s.id}}"><div class="frame r43">{{ pic(sphoto(s), s.title) }}</div><div><p class="meta">From {{s.bname}}{% if s.is_demo %} <span class="demo">Demo story</span>{% endif %}</p><h3>{{s.title}}</h3><p>{{s.summary}}</p><span class="more">Read the story</span></div></a>{% endfor %}</div></section>{% endif %}
+
+<section class="wrap" style="padding-top:0"><div class="sechead"><h2>From the community</h2><a class="btn alt" href="/updates">Community feed</a></div>
+ {% for u in ups %}<a class="row rise" href="/updates/{{u.id}}"><span class="muted">{{u.published|nice}}</span><div><h3>{{u.title}}</h3><p>{{u.description[:140]}}{% if u.description|length>140 %}&hellip;{% endif %}</p></div><span><span class="tag">{{u.category}}</span>{% if u.is_demo %} <span class="demo">Demo post</span>{% endif %}</span></a>
+ {% else %}<p class="muted">No updates yet.</p>{% endfor %}</section>
+
+<section class="band"><div class="meshbg"><i></i><i></i><i></i><i></i></div><div class="wrap bandgrid">
+ <div><h2>Run a local business?</h2><p>Create your account, get a personal QR code for your shop, and show customers what is in season. Free to list, ready in minutes.</p>
+ <p><a class="btn lg" href="/register-business">Register your business</a> <a class="btn lg alt" href="/login">Log in</a></p>
+  {% if not user %}<p>Visiting? <a href="/signup">Create a visitor account</a> to save places and follow businesses.</p>{% endif %}</div>
+ <figure class="sampleqr"><img src="/qr/site.svg" alt="QR code linking to the business registration page" width="220" height="220"><figcaption>Every business gets one like this, with its own name on a printable sign.</figcaption></figure></div></section>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='js/home-journey.js') }}" defer></script><script src="{{ url_for('static', filename='vendor/leaflet/leaflet.js') }}"></script><script src="{{ url_for('static', filename='js/atlas-map.js') }}"></script>{% endblock %}

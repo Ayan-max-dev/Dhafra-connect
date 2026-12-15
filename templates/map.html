@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "_m.html" import subtabs %}{% block title %}Interactive map | {{SITE}}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet/leaflet.css') }}">{% endblock %}
+{% block c %}<section class="wrap page mapsec"><header class="pagehead"><h1>Explore Al Dhafra</h1>{{ subtabs('discover','map') }}<p class="lead">Destinations, farms, businesses and events. Zoom, pan and tap a pin for details.</p></header>
+<div class="mapui" data-map data-endpoint="/api/map"><div class="mapside"><label class="fld"><span>Search the map</span><input id="mapsearch" type="search" placeholder="Name or place" autocomplete="off"></label>
+ <fieldset class="mapfilters" id="mapfilters"><legend class="sr">Show on the map</legend>
+  <label class="fchip t-destination"><input type="checkbox" value="destination" checked><span><i></i>Destinations</span></label><label class="fchip t-farm"><input type="checkbox" value="farm" checked><span><i></i>Farms and producers</span></label>
+  <label class="fchip t-business"><input type="checkbox" value="business" checked><span><i></i>Businesses</span></label><label class="fchip t-event"><input type="checkbox" value="event" checked><span><i></i>Events</span></label></fieldset>
+ <p class="count" id="mapcount" aria-live="polite"></p><ul class="maplist" id="maplist" aria-label="Places"><li class="skel"></li><li class="skel"></li><li class="skel"></li></ul></div>
+ <div class="mapmain"><div id="map" class="mapcanvas" data-lenis-prevent role="application" aria-label="Map of Al Dhafra"></div>
+ <aside class="mappanel" id="mappanel" aria-live="polite"><p class="muted">Select a pin or a place in the list to see its details.</p></aside></div></div>
+<p class="mapnote">Destination pins mark the approximate centre of each area. Business and event pins are placed within an area and are <b>not exact addresses</b>. Pins for demonstration businesses are simulated. Map data &copy; OpenStreetMap contributors.</p>
+<noscript><p class="banner">The map needs JavaScript. You can still browse <a href="/discover">destinations</a>, <a href="/businesses">businesses</a> and <a href="/events">events</a>.</p></noscript></section>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='vendor/leaflet/leaflet.js') }}"></script><script src="{{ url_for('static', filename='js/map.js') }}"></script>{% endblock %}

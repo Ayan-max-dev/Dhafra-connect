@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Print your QR sign | {{SITE}}{% endblock %}{% block bc %}qrpage{% endblock %}{% block c %}
+{% set theme = request.args.get('theme') if request.args.get('theme') in ['sand','olive','brown','night'] else 'sand' %}
+<section class="wrap page qrwrap"><div class="noprint"><nav class="crumbs"><a href="/dash">Dashboard</a><span aria-hidden="true">/</span><span>QR sign</span></nav><h1>Your shop sign</h1>
+<p class="lead">Print this and put it on your counter, stall or packaging. Customers scan it to open your page, follow you and see what is in season.</p>
+{% if qr_local %}<p class="banner" role="status"><b>Test address.</b> This code points to <code>{{qr_link}}</code>, which phones cannot reach. Set the <code>SITE_URL</code> setting to your public address before printing.</p>{% endif %}
+<div class="themes" role="group" aria-label="Sign colour">{% for t,l in [('sand','Sand'),('olive','Olive'),('brown','Brown'),('night','Night')] %}<a class="swatch sw-{{t}}" href="?theme={{t}}" {% if theme==t %}aria-current="true"{% endif %}><i></i>{{l}}</a>{% endfor %}</div>
+<p class="actions"><button class="btn lg" type="button" data-print>Print sign</button><a class="btn lg alt" href="/qr/{{b.id}}.png?dl=1">Download PNG</a><a class="btn lg alt" href="/qr/{{b.id}}.svg?dl=1">Download SVG</a></p></div>
+<div class="sign sign-{{theme}}"><p class="sgn-brand">{{SITE}}</p><h2>Scan to see what is in season</h2><div class="sgn-qr"><img src="/qr/{{b.id}}.svg" alt="QR code for {{b.name}}" width="320" height="320"></div>
+<p class="sgn-name">{{b.name}}</p><p class="sgn-sub">{{b.location}} &middot; Follow us for new products and updates</p></div></section>{% endblock %}

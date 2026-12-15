@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% from "_m.html" import demo_note %}{% block title %}{{r.title}} | {{SITE}}{% endblock %}{% block desc %}{{r.description[:150]}}{% endblock %}{% block c %}
+<article class="wrap narrow page"><nav class="crumbs"><a href="/updates">Community</a><span aria-hidden="true">/</span><a href="/b/{{r.bid}}">{{r.bname}}</a></nav>
+{% if r.status!='approved' %}<p class="banner">This post is <b>{{r.status}}</b> and only you and administrators can see it.</p>{% endif %}
+<p class="meta"><span class="tag">{{r.category}}</span>{% if r.is_demo %}<span class="demo">Demo post</span>{% endif %}</p><h1>{{r.title}}</h1><p class="muted">{{r.published|nice}} &middot; <a href="/b/{{r.bid}}">{{r.bname}}</a></p>
+{% if uphoto(r) %}<div class="frame r169 big"><img class="pic" src="{{uphoto(r)}}" alt=""></div>{% endif %}
+{% for p in r.description|paras %}<p class="lead">{{p}}</p>{% endfor %}
+{% if r.is_demo %}{{ demo_note('post') }}{% endif %}
+<p class="actions"><a class="btn" href="/b/{{r.bid}}">Visit {{r.bname}}</a><a class="btn alt" href="/updates">Back to the feed</a><a class="btn ghost sm" href="/report?kind=update&ref={{r.id}}">Report this post</a></p></article>{% endblock %}

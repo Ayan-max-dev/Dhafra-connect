@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% from "_m.html" import pic, subtabs, empty %}{% block title %}Stories of Al Dhafra | {{SITE}}{% endblock %}{% block c %}
+<section class="wrap page"><header class="pagehead"><h1>Stories of Al Dhafra</h1>{{ subtabs('community','stories') }}<p class="lead">The people, traditions and businesses behind the region, told by the businesses themselves.</p></header>
+<div class="storygrid wide">{% for s in items %}<a class="storycard {{ 'lead1' if loop.first }}" href="/stories/{{s.id}}"><div class="frame {{ 'r169' if loop.first else 'r43' }}">{{ pic(sphoto(s), s.title) }}</div><div>
+<p class="meta">{% if s.featured %}<span class="tag solid">Featured</span>{% endif %}<span>From {{s.bname}}, {{s.bloc}}</span>{% if s.is_demo %}<span class="demo">Demo story</span>{% endif %}</p><h2>{{s.title}}</h2><p>{{s.summary}}</p><span class="more">Read the story</span></div></a>
+{% else %}{{ empty('No stories yet', 'Business owners can share their story from their dashboard.', '/register-business', 'Register your business') }}{% endfor %}</div></section>{% endblock %}

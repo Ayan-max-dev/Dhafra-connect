@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% from "_m.html" import pic, subtabs, empty %}{% block title %}Community | {{SITE}}{% endblock %}{% block c %}
+<section class="wrap page"><header class="pagehead"><h1>Community feed</h1>{{ subtabs('community','feed') }}<p class="lead">News, new products, seasonal arrivals and activities from local businesses. Every post is reviewed before it appears.</p></header>
+<form class="filters" method="get" role="search"><label class="fld"><span>Search</span><input name="q" value="{{a.q or ''}}" placeholder="Search posts"></label>
+<label class="fld"><span>Topic</span><select name="cat"><option value="">All topics</option>{% for c in UCATS %}<option {{'selected' if a.cat==c}}>{{c}}</option>{% endfor %}</select></label>
+{% if user %}<label class="switch"><input type="checkbox" name="mine" value="1" {{'checked' if a.mine}}><span>Businesses I follow</span></label>{% endif %}
+<div class="factions"><button class="btn" type="submit">Filter</button>{% if filtered %}<a class="btn ghost" href="/updates">Clear</a>{% endif %}</div></form>
+{% macro post(u, big=False) %}<article class="card feedpost {{ 'big' if big }}">{% if uphoto(u) %}<a class="frame r169" href="/updates/{{u.id}}" tabindex="-1" aria-hidden="true"><img class="pic" src="{{uphoto(u)}}" alt="" loading="lazy"></a>{% endif %}
+<p class="meta"><span class="tag">{{u.category}}</span>{% if u.featured %}<span class="tag solid">Featured</span>{% endif %}{% if u.is_demo %}<span class="demo">Demo post</span>{% endif %}</p>
+<h3><a href="/updates/{{u.id}}">{{u.title}}</a></h3><p>{{u.description[:210]}}{% if u.description|length>210 %}&hellip;{% endif %}</p>
+<p class="muted small"><a href="/b/{{u.bid}}">{{u.bname}}</a> &middot; {{u.published|nice}} &middot; <a class="more" href="/updates/{{u.id}}">Read more</a></p></article>{% endmacro %}
+{% if featured %}<h2 class="h2s">Featured</h2><div class="two top">{% for u in featured %}{{ post(u, True) }}{% endfor %}</div>{% endif %}
+<h2 class="h2s">{{ 'Results' if filtered else 'Latest' }}</h2><div class="feedgrid">{% for u in feed if not (u in featured) %}{{ post(u) }}{% endfor %}</div>
+{% if not feed %}{{ empty('Nothing here yet', 'Try another topic, or follow a few businesses to build your own feed.', '/businesses', 'Browse businesses') }}{% endif %}
+{% if not filtered %}{% if events %}<h2 class="h2s">Upcoming events</h2><div class="evgrid">{% for e in events %}<a class="evcard" href="/events/{{e.id}}"><time class="evdate" datetime="{{e.start_date}}"><b>{{e.start_date|dday}}</b>{{e.start_date|dmon}}</time><div><h3>{{e.name}}</h3><p class="muted">{{e.location}}</p></div></a>{% endfor %}</div>{% endif %}
+<h2 class="h2s">Featured local businesses</h2><div class="grid">{% for b in feat %}{% include "bcard.html" %}{% endfor %}</div>{% endif %}</section>{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% from "_m.html" import pic, demo_note %}{% from "_save.html" import save with context %}{% block title %}{{e.name}} | {{SITE}}{% endblock %}{% block desc %}{{e.description[:150]}}{% endblock %}{% block c %}
+<section class="wrap page"><nav class="crumbs" aria-label="Breadcrumb"><a href="/events">Events</a><span aria-hidden="true">/</span><span>{{e.name}}</span></nav>
+<div class="pd"><div class="frame r43 big">{{ pic(ephoto(e), e.name) }}</div>
+<div class="pdinfo"><p class="meta">{% if e.is_demo %}<span class="demo">Demo event</span>{% else %}<span class="tag">Verified listing</span>{% endif %}{% if ended %}<span class="tag">Ended</span>{% elif full %}<span class="tag solid">Registration full</span>{% endif %}</p>
+<h1>{{e.name}}</h1><p class="lead">{{e.description}}</p>
+<dl class="facts"><div><dt>Date</dt><dd>{{e.start_date|nice}}{% if e.end_date and e.end_date!=e.start_date %} to {{e.end_date|nice}}{% endif %}</dd></div>{% if e.start_time %}<div><dt>Time</dt><dd>{{e.start_time}}{% if e.end_time %} to {{e.end_time}}{% endif %}</dd></div>{% endif %}
+<div><dt>Location</dt><dd>{{e.location or 'To be announced'}}</dd></div>{% if e.organiser %}<div><dt>Organiser</dt><dd>{{e.organiser}}</dd></div>{% endif %}{% if e.timings %}<div><dt>Timings</dt><dd>{{e.timings}}</dd></div>{% endif %}
+<div><dt>Registered</dt><dd>{{c.going}} going &middot; {{c.interested}} interested</dd></div>{% if e.capacity %}<div><dt>Places</dt><dd>{{ 'Full' if full else left ~ ' of ' ~ e.capacity ~ ' left' }}</dd></div>{% endif %}</dl>
+{% if e.is_demo %}{{ demo_note('event') }}{% endif %}
+<div class="regbox card"><h3>Your registration</h3>
+{% if not user %}<p>Log in to register or save this event.</p><p class="actions"><a class="btn" href="/login?next=/events/{{e.id}}">Log in</a><a class="btn alt" href="/signup">Create an account</a></p>
+{% elif ended %}<p class="muted">This event has ended.</p>
+{% else %}{% if reg %}<p class="status"><span class="pill st-approved">{{ 'You are going' if reg.status=='going' else 'You are interested' }}</span> since {{reg.created|nice}}</p>{% else %}<p class="muted">You are not registered yet.</p>{% endif %}
+<form method="post" action="/events/{{e.id}}/rsvp" class="actions" data-loading>{{csrf()}}
+{% if not reg or reg.status!='going' %}<button class="btn" name="do" value="going" {% if full %}disabled{% endif %}>{{ 'Registration full' if full else 'RSVP, I am going' }}</button>{% endif %}
+{% if not reg or reg.status!='interested' %}<button class="btn alt" name="do" value="interested">{{ 'Change to interested' if reg else 'Register interest' }}</button>{% endif %}
+{% if reg %}<button class="btn danger" name="do" value="cancel">Cancel my registration</button>{% endif %}</form>{% endif %}</div>
+<p class="actions">{{ save('event', e.id, 'lg') }}{% if e.official_url|surl %}<a class="btn lg alt" href="{{e.official_url|surl}}" target="_blank" rel="noopener">Official website</a>{% endif %}{% if e.source_url|surl %}<a class="btn lg ghost" href="{{e.source_url|surl}}" target="_blank" rel="noopener">Source</a>{% endif %}<button class="btn lg ghost" type="button" data-share data-title="{{e.name}}">Share</button></p></div></div></section>{% endblock %}

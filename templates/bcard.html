@@ -1,0 +1,9 @@
+{% from "_m.html" import pic %}
+<a class="bcard" href="/b/{{b.id}}">
+  <div class="frame r43">{{ pic(bphoto(b), b.name) }}</div>
+  {% if b.is_demo %}<span class="demo">Demo business</span>{% endif %}
+  <h3>{{b.name}}</h3>
+  <p class="meta"><span class="tag">{{b.category}}</span><span>{{b.location}}</span></p>
+  <p class="clip">{{b.description}}</p>
+  <span class="more">View business</span>
+</a>

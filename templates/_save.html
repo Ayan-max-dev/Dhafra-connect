@@ -1,0 +1,5 @@
+{% macro save(kind, id, size='sm') -%}
+{%- set on = is_saved(kind, id) -%}
+<form method="post" action="/save" class="inl" data-loading>{{csrf()}}<input type="hidden" name="kind" value="{{kind}}"><input type="hidden" name="ref" value="{{id}}"><input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}">
+<button class="btn {{size}} {{ '' if on else 'alt' }}" type="submit" aria-pressed="{{ 'true' if on else 'false' }}">{{ 'Saved' if on else 'Save' }}</button></form>
+{%- endmacro %}

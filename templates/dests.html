@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% from "_m.html" import subtabs %}{% block title %}Discover Al Dhafra | {{SITE}}{% endblock %}{% block c %}
+<section class="accsec page"><div class="accwrap"><header class="pagehead light"><h1>Discover Al Dhafra</h1>{{ subtabs('discover','dest') }}<p class="lead">Desert, harbour, island and reserve. Hover or tap a place to open it.</p></header>
+<div class="acc">{% for d in dests %}{% set dp = dphoto(d) %}<a class="ap{{ ' on' if loop.first }}" href="/discover/{{d.id}}" {% if dp %}style="--bg:url('{{dp}}')"{% endif %} aria-label="{{d.name}}"><span class="apn">{{d.name}}</span>
+<div class="apb"><span class="tag light">{{d.category}}</span><h3>{{d.name}}</h3><p>{{d.description}}</p><span class="more">Explore {{d.name}}</span></div></a>{% endfor %}</div>
+{% if not dests %}<p>No destinations published yet.</p>{% endif %}
+<p class="actions"><a class="btn lg" href="/map">Open the interactive map</a><a class="btn lg alt" href="/seasonal">Seasonal highlights</a></p></div></section>{% endblock %}

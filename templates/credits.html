@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Image credits | {{SITE}}{% endblock %}{% block c %}<section class="wrap narrow page"><h1>Image credits</h1><p class="lead">Photographs are used as illustrations and may not show the businesses listed.</p>
+{% for what,who,url,lic in items %}<div class="card post"><b>{{what}}</b><p class="muted">Photographer: {{who}}<br>Licence: {{lic}}</p>{% if url %}<a class="btn alt sm" href="{{url}}" target="_blank" rel="noopener">View source</a>{% endif %}</div>{% endfor %}</section>{% endblock %}

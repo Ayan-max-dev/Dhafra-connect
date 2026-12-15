@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "_m.html" import pic, avail, price, demo_note %}{% from "_save.html" import save with context %}{% block title %}{{p.name}} | {{p.bname}} | {{SITE}}{% endblock %}{% block c %}
+<section class="wrap page"><nav class="crumbs" aria-label="Breadcrumb"><a href="/products">Products</a><span aria-hidden="true">/</span><a href="/b/{{b.id}}">{{p.bname}}</a></nav>
+<div class="pd"><div class="frame r11 big">{{ pic(pphoto(p), p.name) }}</div>
+<div class="pdinfo">{{ avail(p.availability) }}{% if p.is_seasonal and p.availability!='Seasonal' %} <span class="tag">Seasonal product</span>{% endif %}<h1>{{p.name}}</h1>
+<p class="pricebig">{{ price(p) }}</p><p class="lead">{{p.description}}</p>
+<dl class="facts"><div><dt>Sold by</dt><dd><a href="/b/{{b.id}}">{{p.bname}}</a>{% if p.is_demo %} <span class="demo">Demo business</span>{% endif %}</dd></div><div><dt>Location</dt><dd>{{p.bloc}}</dd></div><div><dt>Category</dt><dd>{{p.category}}</dd></div><div><dt>Last updated</dt><dd>{{p.updated|nice}}</dd></div></dl>
+{% if p.is_demo %}{{ demo_note('product listing') }}{% endif %}{% if p.season %}<p class="muted small">Season reported by the business: {{p.season}}</p>{% endif %}<p class="actions"><a class="btn lg" href="#enquire">Ask about this product</a>{{ save('product', p.id, 'lg') }}<button class="btn lg alt" type="button" data-share data-title="{{p.name}} from {{p.bname}}">Share</button></p></div></div>
+<h2 id="enquire" class="h2s">Ask about {{p.name}}</h2>{% if p.is_demo %}<p class="demo block">Demo business: enquiries here are test data. No real business will receive them.</p>{% endif %}
+<form method="post" class="card formcard narrow" data-loading>{{csrf()}}<input name="website_hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="fld"><span>Your name</span><input name="name" required maxlength="100" value="{{user.name if user}}"></label><label class="fld"><span>Email</span><input name="email" type="email" required value="{{user.email if user}}"></label>
+<label class="fld"><span>Phone (optional)</span><input name="phone" maxlength="30"></label><label class="fld"><span>Message</span><textarea name="message" required maxlength="2000" placeholder="Is it available this week? Can I collect it?"></textarea></label>
+<button class="btn lg" type="submit">Send enquiry</button></form>
+{% if more %}<h2 class="h2s">More from {{p.bname}}</h2><div class="grid pgrid">{% for p in more %}{% include "pcard.html" %}{% endfor %}</div>{% endif %}</section>{% endblock %}

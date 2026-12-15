@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% from "_m.html" import pic, empty, demo_note %}{% from "_save.html" import save with context %}{% block title %}{{b.name}} | {{SITE}}{% endblock %}{% block desc %}{{b.description[:150]}}{% endblock %}{% block c %}
+<section class="wrap page">
+{% if preview %}<div class="banner" role="status"><b>Preview.</b> This page is not public yet. It goes live when an admin approves your business. <a href="/dash">Back to dashboard</a></div>{% endif %}
+<div class="cover frame">{{ pic(bphoto(b), b.name) }}</div>
+{% if b.is_demo %}<p class="meta"><span class="demo">Demo business</span></p>{% endif %}
+<div class="bhead"><div><h1>{{b.name}}</h1><p class="meta"><span class="tag">{{b.category}}</span><span>{{b.location}}</span>{% if followers %}<span>{{followers}} {{ 'follower' if followers==1 else 'followers' }}</span>{% endif %}</p></div>
+<div class="actions"><form method="post" action="/b/{{b.id}}/follow" class="inl" data-loading>{{csrf()}}<button class="btn {{ 'alt' if following }}" type="submit" {% if preview %}disabled{% endif %}>{{ 'Following' if following else 'Follow business' }}</button></form>
+<a class="btn alt" href="#enquire">Send enquiry</a>{{ save('business', b.id, 'md') }}<button class="btn ghost" type="button" data-share data-title="{{b.name}}">Share</button></div></div>
+<div class="bcols"><div><h2 class="h2s">About</h2><p class="lead">{{b.description}}</p></div>
+{% if b.show_contact and (b.contact_phone or b.contact_email or b.website|surl) %}<aside class="card contactc"><h3>Contact</h3>
+{% if b.contact_phone %}<a class="btn alt block" href="tel:{{b.contact_phone|tel}}">Call {{b.contact_phone}}</a>{% endif %}
+{% if b.contact_email %}<a class="btn alt block" href="mailto:{{b.contact_email}}">Email</a>{% endif %}
+{% if b.website|surl %}<a class="btn alt block" href="{{b.website|surl}}" target="_blank" rel="nofollow noopener">Website</a>{% endif %}</aside>{% endif %}</div>
+{% if b.is_demo %}{{ demo_note('business profile') }}{% endif %}<h2 class="h2s">Products</h2><div class="grid pgrid">{% for p in prods %}{% include "pcard_b.html" %}{% endfor %}</div>
+{% if not prods %}{{ empty('No products listed yet', 'Follow this business to hear when they add something.') }}{% endif %}
+{% if stories %}<h2 class="h2s">Stories</h2><div class="storygrid">{% for s in stories %}<a class="storycard" href="/stories/{{s.id}}"><div class="frame r43">{{ pic(sphoto(s), s.title) }}</div><div><h3>{{s.title}}</h3><p>{{s.summary}}</p><span class="more">Read the story</span></div></a>{% endfor %}</div>{% endif %}<h2 class="h2s">Announcements</h2>{% for u in ups %}<article class="card post"><span class="tag">{{u.category}}</span><h3><a href="/updates/{{u.id}}">{{u.title}}</a></h3><p>{{u.description[:240]}}{% if u.description|length>240 %}&hellip;{% endif %}</p><p class="muted">{{u.published|nice}}</p></article>
+{% else %}{{ empty('No announcements yet', 'Updates from this business will show up here.') }}{% endfor %}
+{% if not preview %}<h2 id="enquire" class="h2s">Send an enquiry</h2>{% if b.is_demo %}<p class="demo block">Demo business: enquiries here are test data. No real business will receive them.</p>{% endif %}
+<form method="post" class="card formcard narrow" data-loading>{{csrf()}}<input name="website_hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="fld"><span>Your name</span><input name="name" required maxlength="100" value="{{user.name if user}}"></label><label class="fld"><span>Email</span><input name="email" type="email" required value="{{user.email if user}}"></label>
+<label class="fld"><span>Phone (optional)</span><input name="phone" maxlength="30"></label>
+<label class="fld"><span>About</span><select name="product_id"><option value="">General enquiry</option>{% for p in prods %}<option value="{{p.id}}">{{p.name}}</option>{% endfor %}</select></label>
+<label class="fld"><span>Message</span><textarea name="message" required maxlength="2000"></textarea></label><button class="btn lg" type="submit">Send enquiry</button></form>{% endif %}
+<p class="muted small" style="margin-top:2rem"><a href="/report?kind=business&ref={{b.id}}">Report this business</a></p></section>{% endblock %}

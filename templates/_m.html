@@ -1,0 +1,15 @@
+{% macro pic(url, alt, cls='') -%}
+{%- if url -%}<img class="pic {{cls}}" src="{{url}}" alt="{{alt}}" loading="lazy" decoding="async">
+{%- else -%}<div class="pic ph {{cls}}" role="img" aria-label="{{alt}}, photo coming soon"><span>Photo coming soon</span></div>{%- endif -%}
+{%- endmacro %}
+{% macro avail(a) -%}<span class="av {{avcls(a)}}"><i aria-hidden="true"></i>{{a}}</span>{%- endmacro %}
+{% macro price(p) -%}{%- if p.price is not none -%}AED {{'%.2f'|format(p.price)}}{%- else -%}Ask for price{%- endif -%}{%- endmacro %}
+{% macro empty(title, text, href=None, label=None) -%}
+<div class="empty"><h3>{{title}}</h3><p>{{text}}</p>{% if href %}<a class="btn alt" href="{{href}}">{{label}}</a>{% endif %}</div>
+{%- endmacro %}
+{% macro demo_note(what='record') -%}<p class="demo-note">Simulated demonstration {{what}} created for the Tatweer Hackathon. It is not real activity.</p>{%- endmacro %}
+{% macro subtabs(group, cur) -%}
+<nav class="subtabs" aria-label="{{ 'Discover' if group=='discover' else 'Community' }} sections">
+{%- if group=='discover' -%}<a href="/discover" {% if cur=='dest' %}aria-current="page"{% endif %}>Destinations</a><a href="/map" {% if cur=='map' %}aria-current="page"{% endif %}>Map</a><a href="/seasonal" {% if cur=='seasonal' %}aria-current="page"{% endif %}>Seasonal highlights</a>
+{%- else -%}<a href="/updates" {% if cur=='feed' %}aria-current="page"{% endif %}>Feed</a><a href="/stories" {% if cur=='stories' %}aria-current="page"{% endif %}>Stories of Al Dhafra</a>{%- endif -%}</nav>
+{%- endmacro %}

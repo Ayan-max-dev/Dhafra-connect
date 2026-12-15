@@ -1,0 +1,4 @@
+<header class="pagehead"><h1>Admin</h1></header>
+<nav class="subnav" aria-label="Admin sections"><a href="/admin" {% if tab=='biz' %}aria-current="page"{% endif %}>Overview{% if pending_count %} <b class="dot">{{pending_count}}</b>{% endif %}</a><a href="/admin/moderation" {% if tab=='mod' %}aria-current="page"{% endif %}>Moderation</a>
+<a href="/admin/events" {% if tab=='events' %}aria-current="page"{% endif %}>Events</a><a href="/admin/destinations" {% if tab=='dests' %}aria-current="page"{% endif %}>Destinations</a><a href="/admin/categories" {% if tab=='cats' %}aria-current="page"{% endif %}>Categories</a>
+<a href="/admin/content" {% if tab=='content' %}aria-current="page"{% endif %}>Content and demo data</a><a href="/admin/inbox" {% if tab=='inbox' %}aria-current="page"{% endif %}>Inbox</a></nav>

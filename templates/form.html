@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}{{title}} | {{SITE}}{% endblock %}{% block c %}<section class="wrap narrow page"><h1>{{title}}</h1>{% if lede %}<p class="lead">{{lede}}</p>{% endif %}
+<form method="post" class="card formcard" data-loading>{{csrf()}}
+{% for n,l,t,o in fields %}{% if t=='check' %}<label class="chk"><input type="checkbox" name="{{n}}" {{'checked' if vals.get(n)}}><span>{{l}}</span></label>
+{% else %}<label class="fld"><span>{{l}}</span>
+{% if t=='select' %}<select name="{{n}}">{% for v in o %}<option {{'selected' if vals.get(n)==v}}>{{v}}</option>{% endfor %}</select>
+{% elif t=='textarea' %}<textarea name="{{n}}" required maxlength="2000">{{vals.get(n,'')}}</textarea>
+{% else %}<input type="{{t}}" name="{{n}}" {% if t!='password' %}value="{{vals.get(n,'')}}"{% endif %} {{'required' if t!='url'}} maxlength="200" {% if t=='password' %}autocomplete="{{ 'current-password' if title=='Log in' else 'new-password' }}"{% elif t=='email' %}autocomplete="email"{% endif %}>{% endif %}</label>{% endif %}{% endfor %}
+<button class="btn lg block" type="submit">{{btn}}</button>{% if note %}<p class="muted note">{{note}}</p>{% endif %}</form></section>{% endblock %}
